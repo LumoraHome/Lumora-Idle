@@ -1,7 +1,7 @@
 from enum import Enum
-import os
 import sys
 import json
+from window import init
 
 class job_status(Enum):
     ERROR = -1
@@ -29,9 +29,12 @@ def handle_command(cmd):
         case "start":
             send(command=commands.UPDATE_STATUS.value, args=["running", cmd["args"][0]])
             send(command=commands.DEBUG.value, args=["started"])
+            init()
         case "stop":
             send(command=commands.UPDATE_STATUS.value, args=["stopped", cmd["args"][0]])
             send(command=commands.DEBUG.value, args=["stopped"])
+        case "capability_change":
+            pass
         case _:
             send(command=commands.JOB_UPDATE.value, args=[job_status.SUCCESS.value, cmd["args"][-1]])
             send(command=commands.DEBUG.value, args=[cmd["command"], cmd["args"][-1]])
