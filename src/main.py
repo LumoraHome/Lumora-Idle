@@ -1,3 +1,4 @@
+import asyncio
 from enum import Enum
 import sys
 import json
@@ -29,7 +30,7 @@ def handle_command(cmd):
         case "start":
             send(command=commands.UPDATE_STATUS.value, args=["running", cmd["args"][0]])
             send(command=commands.DEBUG.value, args=["started"])
-            init()
+            asyncio.run(init())
         case "stop":
             send(command=commands.UPDATE_STATUS.value, args=["stopped", cmd["args"][0]])
             send(command=commands.DEBUG.value, args=["stopped"])
