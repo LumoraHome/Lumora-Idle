@@ -58,6 +58,7 @@ pyinstaller \
     --distpath "$DIST_DIR" \
     --workpath "$BUILD_DIR/build" \
     --specpath "$BUILD_DIR" \
+    --add-data "$SRC_DIR/assets:assets" \
     "$SRC_DIR/main.py"
 
 # Package
